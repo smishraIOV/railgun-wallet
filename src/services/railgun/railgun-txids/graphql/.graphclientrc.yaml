@@ -20,5 +20,9 @@ sources:
     handler:
       graphql:
         endpoint: https://rail-squid.squids.live/squid-railgun-polygon-v2/graphql
+  - name: txs-hardhat
+    handler:
+      graphql:
+        endpoint: http://localhost:4350/graphql
 documents:
   - ./railgun-txids-query.graphql

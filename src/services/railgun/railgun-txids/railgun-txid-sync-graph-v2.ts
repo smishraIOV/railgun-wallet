@@ -42,6 +42,7 @@ const txsSubgraphSourceNameForNetwork = (networkName: NetworkName): string => {
     case NetworkName.EthereumGoerli_DEPRECATED:
     case NetworkName.EthereumRopsten_DEPRECATED:
     case NetworkName.Hardhat:
+      return 'txs-hardhat';
     default:
       throw new Error('No railgun-transaction subsquid for this network');
   }

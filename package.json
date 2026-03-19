@@ -24,11 +24,12 @@
     "check-circular-deps": "madge --circular .",
     "eslint": "eslint src/**/* --ext .ts,.tsx --ignore-pattern **/*.graphql --fix",
     "lint": "npm run check-circular-deps && npm run eslint && npm run tsc && npm run tsc-test",
-    "prepare": "npm run build",
+    "build:dist": "npm run clean && npm run tsc",
+    "prepare": "npm run build:dist",
     "postinstall": "node postinstall.js",
     "build-graphql-V2": "rm -rf src/services/railgun/quick-sync/V2/graphql/.graphclient && graphclient build --dir src/services/railgun/quick-sync/V2/graphql",
     "build-graphql-V3": "rm -rf src/services/railgun/quick-sync/V3/graphql/.graphclient && graphclient build --dir src/services/railgun/quick-sync/V3/graphql",
-    "build-graphql-railgun-txids": "rm -rf src/services/railgun/railgun-txids/graphql/.graphclient && graphclient build --dir src/services/railgun/railgun-txids/graphql"
+    "build-graphql-railgun-txids": "rm -rf src/services/railgun/railgun-txids/graphql/.graphclient && npx graphclient build --dir src/services/railgun/railgun-txids/graphql"
   },
   "repository": {
     "type": "git",

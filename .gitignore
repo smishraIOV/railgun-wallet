@@ -28,6 +28,10 @@ pnpm-lock.yaml
 src/MY-CONFIG.ts
 docker/secret
 
+# Local env (RPC, keys)
+.env
+.env.local
+
 # Leveldown database
 *.db/
 tsconfig.tsbuildinfo

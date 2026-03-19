@@ -1,0 +1,392 @@
+schema {
+  query: Query
+}
+
+type Query {
+  tokens(where: TokenWhereInput, orderBy: [TokenOrderByInput!], offset: Int, limit: Int): [Token!]!
+  tokenById(id: String!): Token
+  tokensConnection(orderBy: [TokenOrderByInput!]!, after: String, first: Int, where: TokenWhereInput): TokensConnection!
+  transactions(where: TransactionWhereInput, orderBy: [TransactionOrderByInput!], offset: Int, limit: Int): [Transaction!]!
+  transactionById(id: String!): Transaction
+  transactionsConnection(orderBy: [TransactionOrderByInput!]!, after: String, first: Int, where: TransactionWhereInput): TransactionsConnection!
+  squidStatus: SquidStatus
+}
+
+type Token {
+  id: String!
+  tokenType: TokenType!
+  tokenAddress: Bytes!
+  tokenSubID: String!
+}
+
+enum TokenType {
+  ERC20
+  ERC721
+  ERC1155
+}
+
+"""Binary data encoded as a hex string always prefixed with 0x"""
+scalar Bytes
+
+input TokenWhereInput {
+  id_isNull: Boolean
+  id_eq: String
+  id_not_eq: String
+  id_gt: String
+  id_gte: String
+  id_lt: String
+  id_lte: String
+  id_in: [String!]
+  id_not_in: [String!]
+  id_contains: String
+  id_not_contains: String
+  id_containsInsensitive: String
+  id_not_containsInsensitive: String
+  id_startsWith: String
+  id_not_startsWith: String
+  id_endsWith: String
+  id_not_endsWith: String
+  tokenType_isNull: Boolean
+  tokenType_eq: TokenType
+  tokenType_not_eq: TokenType
+  tokenType_in: [TokenType!]
+  tokenType_not_in: [TokenType!]
+  tokenAddress_isNull: Boolean
+  tokenAddress_eq: Bytes
+  tokenAddress_not_eq: Bytes
+  tokenSubID_isNull: Boolean
+  tokenSubID_eq: String
+  tokenSubID_not_eq: String
+  tokenSubID_gt: String
+  tokenSubID_gte: String
+  tokenSubID_lt: String
+  tokenSubID_lte: String
+  tokenSubID_in: [String!]
+  tokenSubID_not_in: [String!]
+  tokenSubID_contains: String
+  tokenSubID_not_contains: String
+  tokenSubID_containsInsensitive: String
+  tokenSubID_not_containsInsensitive: String
+  tokenSubID_startsWith: String
+  tokenSubID_not_startsWith: String
+  tokenSubID_endsWith: String
+  tokenSubID_not_endsWith: String
+  AND: [TokenWhereInput!]
+  OR: [TokenWhereInput!]
+}
+
+enum TokenOrderByInput {
+  id_ASC
+  id_DESC
+  id_ASC_NULLS_FIRST
+  id_ASC_NULLS_LAST
+  id_DESC_NULLS_FIRST
+  id_DESC_NULLS_LAST
+  tokenType_ASC
+  tokenType_DESC
+  tokenType_ASC_NULLS_FIRST
+  tokenType_ASC_NULLS_LAST
+  tokenType_DESC_NULLS_FIRST
+  tokenType_DESC_NULLS_LAST
+  tokenAddress_ASC
+  tokenAddress_DESC
+  tokenAddress_ASC_NULLS_FIRST
+  tokenAddress_ASC_NULLS_LAST
+  tokenAddress_DESC_NULLS_FIRST
+  tokenAddress_DESC_NULLS_LAST
+  tokenSubID_ASC
+  tokenSubID_DESC
+  tokenSubID_ASC_NULLS_FIRST
+  tokenSubID_ASC_NULLS_LAST
+  tokenSubID_DESC_NULLS_FIRST
+  tokenSubID_DESC_NULLS_LAST
+}
+
+type TokensConnection {
+  edges: [TokenEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type TokenEdge {
+  node: Token!
+  cursor: String!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String!
+  endCursor: String!
+}
+
+type Transaction {
+  id: String!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+  merkleRoot: Bytes!
+  nullifiers: [Bytes!]!
+  commitments: [Bytes!]!
+  boundParamsHash: Bytes!
+  hasUnshield: Boolean!
+  utxoTreeIn: BigInt!
+  utxoTreeOut: BigInt!
+  utxoBatchStartPositionOut: BigInt!
+  unshieldTokenId: String!
+  unshieldToken: Token!
+  unshieldToAddress: Bytes!
+  unshieldValue: BigInt!
+  blockTimestamp: BigInt!
+  verificationHash: Bytes!
+}
+
+"""Big number integer"""
+scalar BigInt
+
+input TransactionWhereInput {
+  id_isNull: Boolean
+  id_eq: String
+  id_not_eq: String
+  id_gt: String
+  id_gte: String
+  id_lt: String
+  id_lte: String
+  id_in: [String!]
+  id_not_in: [String!]
+  id_contains: String
+  id_not_contains: String
+  id_containsInsensitive: String
+  id_not_containsInsensitive: String
+  id_startsWith: String
+  id_not_startsWith: String
+  id_endsWith: String
+  id_not_endsWith: String
+  blockNumber_isNull: Boolean
+  blockNumber_eq: BigInt
+  blockNumber_not_eq: BigInt
+  blockNumber_gt: BigInt
+  blockNumber_gte: BigInt
+  blockNumber_lt: BigInt
+  blockNumber_lte: BigInt
+  blockNumber_in: [BigInt!]
+  blockNumber_not_in: [BigInt!]
+  transactionHash_isNull: Boolean
+  transactionHash_eq: Bytes
+  transactionHash_not_eq: Bytes
+  merkleRoot_isNull: Boolean
+  merkleRoot_eq: Bytes
+  merkleRoot_not_eq: Bytes
+  nullifiers_isNull: Boolean
+  nullifiers_containsAll: [Bytes!]
+  nullifiers_containsAny: [Bytes!]
+  nullifiers_containsNone: [Bytes!]
+  commitments_isNull: Boolean
+  commitments_containsAll: [Bytes!]
+  commitments_containsAny: [Bytes!]
+  commitments_containsNone: [Bytes!]
+  boundParamsHash_isNull: Boolean
+  boundParamsHash_eq: Bytes
+  boundParamsHash_not_eq: Bytes
+  hasUnshield_isNull: Boolean
+  hasUnshield_eq: Boolean
+  hasUnshield_not_eq: Boolean
+  utxoTreeIn_isNull: Boolean
+  utxoTreeIn_eq: BigInt
+  utxoTreeIn_not_eq: BigInt
+  utxoTreeIn_gt: BigInt
+  utxoTreeIn_gte: BigInt
+  utxoTreeIn_lt: BigInt
+  utxoTreeIn_lte: BigInt
+  utxoTreeIn_in: [BigInt!]
+  utxoTreeIn_not_in: [BigInt!]
+  utxoTreeOut_isNull: Boolean
+  utxoTreeOut_eq: BigInt
+  utxoTreeOut_not_eq: BigInt
+  utxoTreeOut_gt: BigInt
+  utxoTreeOut_gte: BigInt
+  utxoTreeOut_lt: BigInt
+  utxoTreeOut_lte: BigInt
+  utxoTreeOut_in: [BigInt!]
+  utxoTreeOut_not_in: [BigInt!]
+  utxoBatchStartPositionOut_isNull: Boolean
+  utxoBatchStartPositionOut_eq: BigInt
+  utxoBatchStartPositionOut_not_eq: BigInt
+  utxoBatchStartPositionOut_gt: BigInt
+  utxoBatchStartPositionOut_gte: BigInt
+  utxoBatchStartPositionOut_lt: BigInt
+  utxoBatchStartPositionOut_lte: BigInt
+  utxoBatchStartPositionOut_in: [BigInt!]
+  utxoBatchStartPositionOut_not_in: [BigInt!]
+  unshieldToken_isNull: Boolean
+  unshieldToken: TokenWhereInput
+  unshieldTokenId_isNull: Boolean
+  unshieldTokenId_eq: String
+  unshieldTokenId_not_eq: String
+  unshieldTokenId_gt: String
+  unshieldTokenId_gte: String
+  unshieldTokenId_lt: String
+  unshieldTokenId_lte: String
+  unshieldTokenId_in: [String!]
+  unshieldTokenId_not_in: [String!]
+  unshieldTokenId_contains: String
+  unshieldTokenId_not_contains: String
+  unshieldTokenId_containsInsensitive: String
+  unshieldTokenId_not_containsInsensitive: String
+  unshieldTokenId_startsWith: String
+  unshieldTokenId_not_startsWith: String
+  unshieldTokenId_endsWith: String
+  unshieldTokenId_not_endsWith: String
+  unshieldToAddress_isNull: Boolean
+  unshieldToAddress_eq: Bytes
+  unshieldToAddress_not_eq: Bytes
+  unshieldValue_isNull: Boolean
+  unshieldValue_eq: BigInt
+  unshieldValue_not_eq: BigInt
+  unshieldValue_gt: BigInt
+  unshieldValue_gte: BigInt
+  unshieldValue_lt: BigInt
+  unshieldValue_lte: BigInt
+  unshieldValue_in: [BigInt!]
+  unshieldValue_not_in: [BigInt!]
+  blockTimestamp_isNull: Boolean
+  blockTimestamp_eq: BigInt
+  blockTimestamp_not_eq: BigInt
+  blockTimestamp_gt: BigInt
+  blockTimestamp_gte: BigInt
+  blockTimestamp_lt: BigInt
+  blockTimestamp_lte: BigInt
+  blockTimestamp_in: [BigInt!]
+  blockTimestamp_not_in: [BigInt!]
+  verificationHash_isNull: Boolean
+  verificationHash_eq: Bytes
+  verificationHash_not_eq: Bytes
+  AND: [TransactionWhereInput!]
+  OR: [TransactionWhereInput!]
+}
+
+enum TransactionOrderByInput {
+  id_ASC
+  id_DESC
+  id_ASC_NULLS_FIRST
+  id_ASC_NULLS_LAST
+  id_DESC_NULLS_FIRST
+  id_DESC_NULLS_LAST
+  blockNumber_ASC
+  blockNumber_DESC
+  blockNumber_ASC_NULLS_FIRST
+  blockNumber_ASC_NULLS_LAST
+  blockNumber_DESC_NULLS_FIRST
+  blockNumber_DESC_NULLS_LAST
+  transactionHash_ASC
+  transactionHash_DESC
+  transactionHash_ASC_NULLS_FIRST
+  transactionHash_ASC_NULLS_LAST
+  transactionHash_DESC_NULLS_FIRST
+  transactionHash_DESC_NULLS_LAST
+  merkleRoot_ASC
+  merkleRoot_DESC
+  merkleRoot_ASC_NULLS_FIRST
+  merkleRoot_ASC_NULLS_LAST
+  merkleRoot_DESC_NULLS_FIRST
+  merkleRoot_DESC_NULLS_LAST
+  boundParamsHash_ASC
+  boundParamsHash_DESC
+  boundParamsHash_ASC_NULLS_FIRST
+  boundParamsHash_ASC_NULLS_LAST
+  boundParamsHash_DESC_NULLS_FIRST
+  boundParamsHash_DESC_NULLS_LAST
+  hasUnshield_ASC
+  hasUnshield_DESC
+  hasUnshield_ASC_NULLS_FIRST
+  hasUnshield_ASC_NULLS_LAST
+  hasUnshield_DESC_NULLS_FIRST
+  hasUnshield_DESC_NULLS_LAST
+  utxoTreeIn_ASC
+  utxoTreeIn_DESC
+  utxoTreeIn_ASC_NULLS_FIRST
+  utxoTreeIn_ASC_NULLS_LAST
+  utxoTreeIn_DESC_NULLS_FIRST
+  utxoTreeIn_DESC_NULLS_LAST
+  utxoTreeOut_ASC
+  utxoTreeOut_DESC
+  utxoTreeOut_ASC_NULLS_FIRST
+  utxoTreeOut_ASC_NULLS_LAST
+  utxoTreeOut_DESC_NULLS_FIRST
+  utxoTreeOut_DESC_NULLS_LAST
+  utxoBatchStartPositionOut_ASC
+  utxoBatchStartPositionOut_DESC
+  utxoBatchStartPositionOut_ASC_NULLS_FIRST
+  utxoBatchStartPositionOut_ASC_NULLS_LAST
+  utxoBatchStartPositionOut_DESC_NULLS_FIRST
+  utxoBatchStartPositionOut_DESC_NULLS_LAST
+  unshieldToken_id_ASC
+  unshieldToken_id_DESC
+  unshieldToken_id_ASC_NULLS_FIRST
+  unshieldToken_id_ASC_NULLS_LAST
+  unshieldToken_id_DESC_NULLS_FIRST
+  unshieldToken_id_DESC_NULLS_LAST
+  unshieldToken_tokenType_ASC
+  unshieldToken_tokenType_DESC
+  unshieldToken_tokenType_ASC_NULLS_FIRST
+  unshieldToken_tokenType_ASC_NULLS_LAST
+  unshieldToken_tokenType_DESC_NULLS_FIRST
+  unshieldToken_tokenType_DESC_NULLS_LAST
+  unshieldToken_tokenAddress_ASC
+  unshieldToken_tokenAddress_DESC
+  unshieldToken_tokenAddress_ASC_NULLS_FIRST
+  unshieldToken_tokenAddress_ASC_NULLS_LAST
+  unshieldToken_tokenAddress_DESC_NULLS_FIRST
+  unshieldToken_tokenAddress_DESC_NULLS_LAST
+  unshieldToken_tokenSubID_ASC
+  unshieldToken_tokenSubID_DESC
+  unshieldToken_tokenSubID_ASC_NULLS_FIRST
+  unshieldToken_tokenSubID_ASC_NULLS_LAST
+  unshieldToken_tokenSubID_DESC_NULLS_FIRST
+  unshieldToken_tokenSubID_DESC_NULLS_LAST
+  unshieldToAddress_ASC
+  unshieldToAddress_DESC
+  unshieldToAddress_ASC_NULLS_FIRST
+  unshieldToAddress_ASC_NULLS_LAST
+  unshieldToAddress_DESC_NULLS_FIRST
+  unshieldToAddress_DESC_NULLS_LAST
+  unshieldValue_ASC
+  unshieldValue_DESC
+  unshieldValue_ASC_NULLS_FIRST
+  unshieldValue_ASC_NULLS_LAST
+  unshieldValue_DESC_NULLS_FIRST
+  unshieldValue_DESC_NULLS_LAST
+  blockTimestamp_ASC
+  blockTimestamp_DESC
+  blockTimestamp_ASC_NULLS_FIRST
+  blockTimestamp_ASC_NULLS_LAST
+  blockTimestamp_DESC_NULLS_FIRST
+  blockTimestamp_DESC_NULLS_LAST
+  verificationHash_ASC
+  verificationHash_DESC
+  verificationHash_ASC_NULLS_FIRST
+  verificationHash_ASC_NULLS_LAST
+  verificationHash_DESC_NULLS_FIRST
+  verificationHash_DESC_NULLS_LAST
+}
+
+type TransactionsConnection {
+  edges: [TransactionEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type TransactionEdge {
+  node: Transaction!
+  cursor: String!
+}
+
+type SquidStatus {
+  """The height of the last processed block"""
+  height: Int
+  """The hash of the last processed block"""
+  hash: String
+  """The height of the last processed finalized block"""
+  finalizedHeight: Int
+  """The hash of the last processed finalized block"""
+  finalizedHash: String
+}

@@ -124,6 +124,12 @@ export const generateUnshieldToOriginProof = async (
         progressCallback,
         originalShieldTxid,
       );
+    // Diagnostic: empty provedTransactions → engine sent transact([]) (see railg decode-unshield-tx script)
+    if (provedTransactions.length === 0) {
+      console.warn(
+        '[railg] generateUnshieldToOriginProof: provedTransactions.length is 0. Engine returned no transactions (note selection or proof step may have failed).',
+      );
+    }
     const transaction = await generateTransact(
       txidVersion,
       provedTransactions,

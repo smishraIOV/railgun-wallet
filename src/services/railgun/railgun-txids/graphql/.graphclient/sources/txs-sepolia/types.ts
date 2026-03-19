@@ -23,76 +23,54 @@ export type Scalars = {
 export type Query = {
   tokens: Array<Token>;
   tokenById?: Maybe<Token>;
-  /** @deprecated Use tokenById */
-  tokenByUniqueInput?: Maybe<Token>;
   tokensConnection: TokensConnection;
   commitmentPreimages: Array<CommitmentPreimage>;
   commitmentPreimageById?: Maybe<CommitmentPreimage>;
-  /** @deprecated Use commitmentPreimageById */
-  commitmentPreimageByUniqueInput?: Maybe<CommitmentPreimage>;
   commitmentPreimagesConnection: CommitmentPreimagesConnection;
   ciphertexts: Array<Ciphertext>;
   ciphertextById?: Maybe<Ciphertext>;
-  /** @deprecated Use ciphertextById */
-  ciphertextByUniqueInput?: Maybe<Ciphertext>;
   ciphertextsConnection: CiphertextsConnection;
   legacyCommitmentCiphertexts: Array<LegacyCommitmentCiphertext>;
   legacyCommitmentCiphertextById?: Maybe<LegacyCommitmentCiphertext>;
-  /** @deprecated Use legacyCommitmentCiphertextById */
-  legacyCommitmentCiphertextByUniqueInput?: Maybe<LegacyCommitmentCiphertext>;
   legacyCommitmentCiphertextsConnection: LegacyCommitmentCiphertextsConnection;
   commitmentCiphertexts: Array<CommitmentCiphertext>;
   commitmentCiphertextById?: Maybe<CommitmentCiphertext>;
-  /** @deprecated Use commitmentCiphertextById */
-  commitmentCiphertextByUniqueInput?: Maybe<CommitmentCiphertext>;
   commitmentCiphertextsConnection: CommitmentCiphertextsConnection;
   legacyGeneratedCommitments: Array<LegacyGeneratedCommitment>;
   legacyGeneratedCommitmentById?: Maybe<LegacyGeneratedCommitment>;
-  /** @deprecated Use legacyGeneratedCommitmentById */
-  legacyGeneratedCommitmentByUniqueInput?: Maybe<LegacyGeneratedCommitment>;
   legacyGeneratedCommitmentsConnection: LegacyGeneratedCommitmentsConnection;
   commitments: Array<Commitment>;
   commitmentsConnection: CommitmentsConnection;
   legacyEncryptedCommitments: Array<LegacyEncryptedCommitment>;
   legacyEncryptedCommitmentById?: Maybe<LegacyEncryptedCommitment>;
-  /** @deprecated Use legacyEncryptedCommitmentById */
-  legacyEncryptedCommitmentByUniqueInput?: Maybe<LegacyEncryptedCommitment>;
   legacyEncryptedCommitmentsConnection: LegacyEncryptedCommitmentsConnection;
   shieldCommitments: Array<ShieldCommitment>;
   shieldCommitmentById?: Maybe<ShieldCommitment>;
-  /** @deprecated Use shieldCommitmentById */
-  shieldCommitmentByUniqueInput?: Maybe<ShieldCommitment>;
   shieldCommitmentsConnection: ShieldCommitmentsConnection;
   transactCommitments: Array<TransactCommitment>;
   transactCommitmentById?: Maybe<TransactCommitment>;
-  /** @deprecated Use transactCommitmentById */
-  transactCommitmentByUniqueInput?: Maybe<TransactCommitment>;
   transactCommitmentsConnection: TransactCommitmentsConnection;
   unshields: Array<Unshield>;
   unshieldById?: Maybe<Unshield>;
-  /** @deprecated Use unshieldById */
-  unshieldByUniqueInput?: Maybe<Unshield>;
   unshieldsConnection: UnshieldsConnection;
   nullifiers: Array<Nullifier>;
   nullifierById?: Maybe<Nullifier>;
-  /** @deprecated Use nullifierById */
-  nullifierByUniqueInput?: Maybe<Nullifier>;
   nullifiersConnection: NullifiersConnection;
   transactions: Array<Transaction>;
   transactionById?: Maybe<Transaction>;
-  /** @deprecated Use transactionById */
-  transactionByUniqueInput?: Maybe<Transaction>;
   transactionsConnection: TransactionsConnection;
   verificationHashes: Array<VerificationHash>;
   verificationHashById?: Maybe<VerificationHash>;
-  /** @deprecated Use verificationHashById */
-  verificationHashByUniqueInput?: Maybe<VerificationHash>;
   verificationHashesConnection: VerificationHashesConnection;
   commitmentBatchEventNews: Array<CommitmentBatchEventNew>;
   commitmentBatchEventNewById?: Maybe<CommitmentBatchEventNew>;
-  /** @deprecated Use commitmentBatchEventNewById */
-  commitmentBatchEventNewByUniqueInput?: Maybe<CommitmentBatchEventNew>;
   commitmentBatchEventNewsConnection: CommitmentBatchEventNewsConnection;
+  evmTransactions: Array<EVMTransaction>;
+  evmTransactionById?: Maybe<EVMTransaction>;
+  evmTransactionsConnection: EVMTransactionsConnection;
+  evmBlocks: Array<EVMBlock>;
+  evmBlockById?: Maybe<EVMBlock>;
+  evmBlocksConnection: EVMBlocksConnection;
   squidStatus?: Maybe<SquidStatus>;
 };
 
@@ -107,11 +85,6 @@ export type QuerytokensArgs = {
 
 export type QuerytokenByIdArgs = {
   id: Scalars['String'];
-};
-
-
-export type QuerytokenByUniqueInputArgs = {
-  where: WhereIdInput;
 };
 
 
@@ -136,11 +109,6 @@ export type QuerycommitmentPreimageByIdArgs = {
 };
 
 
-export type QuerycommitmentPreimageByUniqueInputArgs = {
-  where: WhereIdInput;
-};
-
-
 export type QuerycommitmentPreimagesConnectionArgs = {
   orderBy: Array<CommitmentPreimageOrderByInput>;
   after?: InputMaybe<Scalars['String']>;
@@ -159,11 +127,6 @@ export type QueryciphertextsArgs = {
 
 export type QueryciphertextByIdArgs = {
   id: Scalars['String'];
-};
-
-
-export type QueryciphertextByUniqueInputArgs = {
-  where: WhereIdInput;
 };
 
 
@@ -188,11 +151,6 @@ export type QuerylegacyCommitmentCiphertextByIdArgs = {
 };
 
 
-export type QuerylegacyCommitmentCiphertextByUniqueInputArgs = {
-  where: WhereIdInput;
-};
-
-
 export type QuerylegacyCommitmentCiphertextsConnectionArgs = {
   orderBy: Array<LegacyCommitmentCiphertextOrderByInput>;
   after?: InputMaybe<Scalars['String']>;
@@ -214,11 +172,6 @@ export type QuerycommitmentCiphertextByIdArgs = {
 };
 
 
-export type QuerycommitmentCiphertextByUniqueInputArgs = {
-  where: WhereIdInput;
-};
-
-
 export type QuerycommitmentCiphertextsConnectionArgs = {
   orderBy: Array<CommitmentCiphertextOrderByInput>;
   after?: InputMaybe<Scalars['String']>;
@@ -237,11 +190,6 @@ export type QuerylegacyGeneratedCommitmentsArgs = {
 
 export type QuerylegacyGeneratedCommitmentByIdArgs = {
   id: Scalars['String'];
-};
-
-
-export type QuerylegacyGeneratedCommitmentByUniqueInputArgs = {
-  where: WhereIdInput;
 };
 
 
@@ -282,11 +230,6 @@ export type QuerylegacyEncryptedCommitmentByIdArgs = {
 };
 
 
-export type QuerylegacyEncryptedCommitmentByUniqueInputArgs = {
-  where: WhereIdInput;
-};
-
-
 export type QuerylegacyEncryptedCommitmentsConnectionArgs = {
   orderBy: Array<LegacyEncryptedCommitmentOrderByInput>;
   after?: InputMaybe<Scalars['String']>;
@@ -305,11 +248,6 @@ export type QueryshieldCommitmentsArgs = {
 
 export type QueryshieldCommitmentByIdArgs = {
   id: Scalars['String'];
-};
-
-
-export type QueryshieldCommitmentByUniqueInputArgs = {
-  where: WhereIdInput;
 };
 
 
@@ -334,11 +272,6 @@ export type QuerytransactCommitmentByIdArgs = {
 };
 
 
-export type QuerytransactCommitmentByUniqueInputArgs = {
-  where: WhereIdInput;
-};
-
-
 export type QuerytransactCommitmentsConnectionArgs = {
   orderBy: Array<TransactCommitmentOrderByInput>;
   after?: InputMaybe<Scalars['String']>;
@@ -357,11 +290,6 @@ export type QueryunshieldsArgs = {
 
 export type QueryunshieldByIdArgs = {
   id: Scalars['String'];
-};
-
-
-export type QueryunshieldByUniqueInputArgs = {
-  where: WhereIdInput;
 };
 
 
@@ -386,11 +314,6 @@ export type QuerynullifierByIdArgs = {
 };
 
 
-export type QuerynullifierByUniqueInputArgs = {
-  where: WhereIdInput;
-};
-
-
 export type QuerynullifiersConnectionArgs = {
   orderBy: Array<NullifierOrderByInput>;
   after?: InputMaybe<Scalars['String']>;
@@ -409,11 +332,6 @@ export type QuerytransactionsArgs = {
 
 export type QuerytransactionByIdArgs = {
   id: Scalars['String'];
-};
-
-
-export type QuerytransactionByUniqueInputArgs = {
-  where: WhereIdInput;
 };
 
 
@@ -438,11 +356,6 @@ export type QueryverificationHashByIdArgs = {
 };
 
 
-export type QueryverificationHashByUniqueInputArgs = {
-  where: WhereIdInput;
-};
-
-
 export type QueryverificationHashesConnectionArgs = {
   orderBy: Array<VerificationHashOrderByInput>;
   after?: InputMaybe<Scalars['String']>;
@@ -464,16 +377,53 @@ export type QuerycommitmentBatchEventNewByIdArgs = {
 };
 
 
-export type QuerycommitmentBatchEventNewByUniqueInputArgs = {
-  where: WhereIdInput;
-};
-
-
 export type QuerycommitmentBatchEventNewsConnectionArgs = {
   orderBy: Array<CommitmentBatchEventNewOrderByInput>;
   after?: InputMaybe<Scalars['String']>;
   first?: InputMaybe<Scalars['Int']>;
   where?: InputMaybe<CommitmentBatchEventNewWhereInput>;
+};
+
+
+export type QueryevmTransactionsArgs = {
+  where?: InputMaybe<EVMTransactionWhereInput>;
+  orderBy?: InputMaybe<Array<EVMTransactionOrderByInput>>;
+  offset?: InputMaybe<Scalars['Int']>;
+  limit?: InputMaybe<Scalars['Int']>;
+};
+
+
+export type QueryevmTransactionByIdArgs = {
+  id: Scalars['String'];
+};
+
+
+export type QueryevmTransactionsConnectionArgs = {
+  orderBy: Array<EVMTransactionOrderByInput>;
+  after?: InputMaybe<Scalars['String']>;
+  first?: InputMaybe<Scalars['Int']>;
+  where?: InputMaybe<EVMTransactionWhereInput>;
+};
+
+
+export type QueryevmBlocksArgs = {
+  where?: InputMaybe<EVMBlockWhereInput>;
+  orderBy?: InputMaybe<Array<EVMBlockOrderByInput>>;
+  offset?: InputMaybe<Scalars['Int']>;
+  limit?: InputMaybe<Scalars['Int']>;
+};
+
+
+export type QueryevmBlockByIdArgs = {
+  id: Scalars['String'];
+};
+
+
+export type QueryevmBlocksConnectionArgs = {
+  orderBy: Array<EVMBlockOrderByInput>;
+  after?: InputMaybe<Scalars['String']>;
+  first?: InputMaybe<Scalars['Int']>;
+  where?: InputMaybe<EVMBlockWhereInput>;
 };
 
 export type Token = {
@@ -539,23 +489,27 @@ export type TokenOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'tokenType_ASC'
   | 'tokenType_DESC'
   | 'tokenType_ASC_NULLS_FIRST'
+  | 'tokenType_ASC_NULLS_LAST'
+  | 'tokenType_DESC_NULLS_FIRST'
   | 'tokenType_DESC_NULLS_LAST'
   | 'tokenAddress_ASC'
   | 'tokenAddress_DESC'
   | 'tokenAddress_ASC_NULLS_FIRST'
+  | 'tokenAddress_ASC_NULLS_LAST'
+  | 'tokenAddress_DESC_NULLS_FIRST'
   | 'tokenAddress_DESC_NULLS_LAST'
   | 'tokenSubID_ASC'
   | 'tokenSubID_DESC'
   | 'tokenSubID_ASC_NULLS_FIRST'
+  | 'tokenSubID_ASC_NULLS_LAST'
+  | 'tokenSubID_DESC_NULLS_FIRST'
   | 'tokenSubID_DESC_NULLS_LAST';
-
-export type WhereIdInput = {
-  id: Scalars['String'];
-};
 
 export type TokensConnection = {
   edges: Array<TokenEdge>;
@@ -622,30 +576,44 @@ export type CommitmentPreimageOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'npk_ASC'
   | 'npk_DESC'
   | 'npk_ASC_NULLS_FIRST'
+  | 'npk_ASC_NULLS_LAST'
+  | 'npk_DESC_NULLS_FIRST'
   | 'npk_DESC_NULLS_LAST'
   | 'token_id_ASC'
   | 'token_id_DESC'
   | 'token_id_ASC_NULLS_FIRST'
+  | 'token_id_ASC_NULLS_LAST'
+  | 'token_id_DESC_NULLS_FIRST'
   | 'token_id_DESC_NULLS_LAST'
   | 'token_tokenType_ASC'
   | 'token_tokenType_DESC'
   | 'token_tokenType_ASC_NULLS_FIRST'
+  | 'token_tokenType_ASC_NULLS_LAST'
+  | 'token_tokenType_DESC_NULLS_FIRST'
   | 'token_tokenType_DESC_NULLS_LAST'
   | 'token_tokenAddress_ASC'
   | 'token_tokenAddress_DESC'
   | 'token_tokenAddress_ASC_NULLS_FIRST'
+  | 'token_tokenAddress_ASC_NULLS_LAST'
+  | 'token_tokenAddress_DESC_NULLS_FIRST'
   | 'token_tokenAddress_DESC_NULLS_LAST'
   | 'token_tokenSubID_ASC'
   | 'token_tokenSubID_DESC'
   | 'token_tokenSubID_ASC_NULLS_FIRST'
+  | 'token_tokenSubID_ASC_NULLS_LAST'
+  | 'token_tokenSubID_DESC_NULLS_FIRST'
   | 'token_tokenSubID_DESC_NULLS_LAST'
   | 'value_ASC'
   | 'value_DESC'
   | 'value_ASC_NULLS_FIRST'
+  | 'value_ASC_NULLS_LAST'
+  | 'value_DESC_NULLS_FIRST'
   | 'value_DESC_NULLS_LAST';
 
 export type CommitmentPreimagesConnection = {
@@ -702,14 +670,20 @@ export type CiphertextOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'iv_ASC'
   | 'iv_DESC'
   | 'iv_ASC_NULLS_FIRST'
+  | 'iv_ASC_NULLS_LAST'
+  | 'iv_DESC_NULLS_FIRST'
   | 'iv_DESC_NULLS_LAST'
   | 'tag_ASC'
   | 'tag_DESC'
   | 'tag_ASC_NULLS_FIRST'
+  | 'tag_ASC_NULLS_LAST'
+  | 'tag_DESC_NULLS_FIRST'
   | 'tag_DESC_NULLS_LAST';
 
 export type CiphertextsConnection = {
@@ -766,18 +740,26 @@ export type LegacyCommitmentCiphertextOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'ciphertext_id_ASC'
   | 'ciphertext_id_DESC'
   | 'ciphertext_id_ASC_NULLS_FIRST'
+  | 'ciphertext_id_ASC_NULLS_LAST'
+  | 'ciphertext_id_DESC_NULLS_FIRST'
   | 'ciphertext_id_DESC_NULLS_LAST'
   | 'ciphertext_iv_ASC'
   | 'ciphertext_iv_DESC'
   | 'ciphertext_iv_ASC_NULLS_FIRST'
+  | 'ciphertext_iv_ASC_NULLS_LAST'
+  | 'ciphertext_iv_DESC_NULLS_FIRST'
   | 'ciphertext_iv_DESC_NULLS_LAST'
   | 'ciphertext_tag_ASC'
   | 'ciphertext_tag_DESC'
   | 'ciphertext_tag_ASC_NULLS_FIRST'
+  | 'ciphertext_tag_ASC_NULLS_LAST'
+  | 'ciphertext_tag_DESC_NULLS_FIRST'
   | 'ciphertext_tag_DESC_NULLS_LAST';
 
 export type LegacyCommitmentCiphertextsConnection = {
@@ -840,34 +822,50 @@ export type CommitmentCiphertextOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'ciphertext_id_ASC'
   | 'ciphertext_id_DESC'
   | 'ciphertext_id_ASC_NULLS_FIRST'
+  | 'ciphertext_id_ASC_NULLS_LAST'
+  | 'ciphertext_id_DESC_NULLS_FIRST'
   | 'ciphertext_id_DESC_NULLS_LAST'
   | 'ciphertext_iv_ASC'
   | 'ciphertext_iv_DESC'
   | 'ciphertext_iv_ASC_NULLS_FIRST'
+  | 'ciphertext_iv_ASC_NULLS_LAST'
+  | 'ciphertext_iv_DESC_NULLS_FIRST'
   | 'ciphertext_iv_DESC_NULLS_LAST'
   | 'ciphertext_tag_ASC'
   | 'ciphertext_tag_DESC'
   | 'ciphertext_tag_ASC_NULLS_FIRST'
+  | 'ciphertext_tag_ASC_NULLS_LAST'
+  | 'ciphertext_tag_DESC_NULLS_FIRST'
   | 'ciphertext_tag_DESC_NULLS_LAST'
   | 'blindedSenderViewingKey_ASC'
   | 'blindedSenderViewingKey_DESC'
   | 'blindedSenderViewingKey_ASC_NULLS_FIRST'
+  | 'blindedSenderViewingKey_ASC_NULLS_LAST'
+  | 'blindedSenderViewingKey_DESC_NULLS_FIRST'
   | 'blindedSenderViewingKey_DESC_NULLS_LAST'
   | 'blindedReceiverViewingKey_ASC'
   | 'blindedReceiverViewingKey_DESC'
   | 'blindedReceiverViewingKey_ASC_NULLS_FIRST'
+  | 'blindedReceiverViewingKey_ASC_NULLS_LAST'
+  | 'blindedReceiverViewingKey_DESC_NULLS_FIRST'
   | 'blindedReceiverViewingKey_DESC_NULLS_LAST'
   | 'annotationData_ASC'
   | 'annotationData_DESC'
   | 'annotationData_ASC_NULLS_FIRST'
+  | 'annotationData_ASC_NULLS_LAST'
+  | 'annotationData_DESC_NULLS_FIRST'
   | 'annotationData_DESC_NULLS_LAST'
   | 'memo_ASC'
   | 'memo_DESC'
   | 'memo_ASC_NULLS_FIRST'
+  | 'memo_ASC_NULLS_LAST'
+  | 'memo_DESC_NULLS_FIRST'
   | 'memo_DESC_NULLS_LAST';
 
 export type CommitmentCiphertextsConnection = {
@@ -1007,50 +1005,74 @@ export type LegacyGeneratedCommitmentOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'blockNumber_ASC'
   | 'blockNumber_DESC'
   | 'blockNumber_ASC_NULLS_FIRST'
+  | 'blockNumber_ASC_NULLS_LAST'
+  | 'blockNumber_DESC_NULLS_FIRST'
   | 'blockNumber_DESC_NULLS_LAST'
   | 'blockTimestamp_ASC'
   | 'blockTimestamp_DESC'
   | 'blockTimestamp_ASC_NULLS_FIRST'
+  | 'blockTimestamp_ASC_NULLS_LAST'
+  | 'blockTimestamp_DESC_NULLS_FIRST'
   | 'blockTimestamp_DESC_NULLS_LAST'
   | 'transactionHash_ASC'
   | 'transactionHash_DESC'
   | 'transactionHash_ASC_NULLS_FIRST'
+  | 'transactionHash_ASC_NULLS_LAST'
+  | 'transactionHash_DESC_NULLS_FIRST'
   | 'transactionHash_DESC_NULLS_LAST'
   | 'treeNumber_ASC'
   | 'treeNumber_DESC'
   | 'treeNumber_ASC_NULLS_FIRST'
+  | 'treeNumber_ASC_NULLS_LAST'
+  | 'treeNumber_DESC_NULLS_FIRST'
   | 'treeNumber_DESC_NULLS_LAST'
   | 'batchStartTreePosition_ASC'
   | 'batchStartTreePosition_DESC'
   | 'batchStartTreePosition_ASC_NULLS_FIRST'
+  | 'batchStartTreePosition_ASC_NULLS_LAST'
+  | 'batchStartTreePosition_DESC_NULLS_FIRST'
   | 'batchStartTreePosition_DESC_NULLS_LAST'
   | 'treePosition_ASC'
   | 'treePosition_DESC'
   | 'treePosition_ASC_NULLS_FIRST'
+  | 'treePosition_ASC_NULLS_LAST'
+  | 'treePosition_DESC_NULLS_FIRST'
   | 'treePosition_DESC_NULLS_LAST'
   | 'commitmentType_ASC'
   | 'commitmentType_DESC'
   | 'commitmentType_ASC_NULLS_FIRST'
+  | 'commitmentType_ASC_NULLS_LAST'
+  | 'commitmentType_DESC_NULLS_FIRST'
   | 'commitmentType_DESC_NULLS_LAST'
   | 'hash_ASC'
   | 'hash_DESC'
   | 'hash_ASC_NULLS_FIRST'
+  | 'hash_ASC_NULLS_LAST'
+  | 'hash_DESC_NULLS_FIRST'
   | 'hash_DESC_NULLS_LAST'
   | 'preimage_id_ASC'
   | 'preimage_id_DESC'
   | 'preimage_id_ASC_NULLS_FIRST'
+  | 'preimage_id_ASC_NULLS_LAST'
+  | 'preimage_id_DESC_NULLS_FIRST'
   | 'preimage_id_DESC_NULLS_LAST'
   | 'preimage_npk_ASC'
   | 'preimage_npk_DESC'
   | 'preimage_npk_ASC_NULLS_FIRST'
+  | 'preimage_npk_ASC_NULLS_LAST'
+  | 'preimage_npk_DESC_NULLS_FIRST'
   | 'preimage_npk_DESC_NULLS_LAST'
   | 'preimage_value_ASC'
   | 'preimage_value_DESC'
   | 'preimage_value_ASC_NULLS_FIRST'
+  | 'preimage_value_ASC_NULLS_LAST'
+  | 'preimage_value_DESC_NULLS_FIRST'
   | 'preimage_value_DESC_NULLS_LAST';
 
 export type LegacyGeneratedCommitmentsConnection = {
@@ -1152,38 +1174,56 @@ export type CommitmentOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'blockNumber_ASC'
   | 'blockNumber_DESC'
   | 'blockNumber_ASC_NULLS_FIRST'
+  | 'blockNumber_ASC_NULLS_LAST'
+  | 'blockNumber_DESC_NULLS_FIRST'
   | 'blockNumber_DESC_NULLS_LAST'
   | 'blockTimestamp_ASC'
   | 'blockTimestamp_DESC'
   | 'blockTimestamp_ASC_NULLS_FIRST'
+  | 'blockTimestamp_ASC_NULLS_LAST'
+  | 'blockTimestamp_DESC_NULLS_FIRST'
   | 'blockTimestamp_DESC_NULLS_LAST'
   | 'transactionHash_ASC'
   | 'transactionHash_DESC'
   | 'transactionHash_ASC_NULLS_FIRST'
+  | 'transactionHash_ASC_NULLS_LAST'
+  | 'transactionHash_DESC_NULLS_FIRST'
   | 'transactionHash_DESC_NULLS_LAST'
   | 'treeNumber_ASC'
   | 'treeNumber_DESC'
   | 'treeNumber_ASC_NULLS_FIRST'
+  | 'treeNumber_ASC_NULLS_LAST'
+  | 'treeNumber_DESC_NULLS_FIRST'
   | 'treeNumber_DESC_NULLS_LAST'
   | 'batchStartTreePosition_ASC'
   | 'batchStartTreePosition_DESC'
   | 'batchStartTreePosition_ASC_NULLS_FIRST'
+  | 'batchStartTreePosition_ASC_NULLS_LAST'
+  | 'batchStartTreePosition_DESC_NULLS_FIRST'
   | 'batchStartTreePosition_DESC_NULLS_LAST'
   | 'treePosition_ASC'
   | 'treePosition_DESC'
   | 'treePosition_ASC_NULLS_FIRST'
+  | 'treePosition_ASC_NULLS_LAST'
+  | 'treePosition_DESC_NULLS_FIRST'
   | 'treePosition_DESC_NULLS_LAST'
   | 'commitmentType_ASC'
   | 'commitmentType_DESC'
   | 'commitmentType_ASC_NULLS_FIRST'
+  | 'commitmentType_ASC_NULLS_LAST'
+  | 'commitmentType_DESC_NULLS_FIRST'
   | 'commitmentType_DESC_NULLS_LAST'
   | 'hash_ASC'
   | 'hash_DESC'
   | 'hash_ASC_NULLS_FIRST'
+  | 'hash_ASC_NULLS_LAST'
+  | 'hash_DESC_NULLS_FIRST'
   | 'hash_DESC_NULLS_LAST'
   | '_type_ASC'
   | '_type_DESC';
@@ -1302,42 +1342,62 @@ export type LegacyEncryptedCommitmentOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'blockNumber_ASC'
   | 'blockNumber_DESC'
   | 'blockNumber_ASC_NULLS_FIRST'
+  | 'blockNumber_ASC_NULLS_LAST'
+  | 'blockNumber_DESC_NULLS_FIRST'
   | 'blockNumber_DESC_NULLS_LAST'
   | 'blockTimestamp_ASC'
   | 'blockTimestamp_DESC'
   | 'blockTimestamp_ASC_NULLS_FIRST'
+  | 'blockTimestamp_ASC_NULLS_LAST'
+  | 'blockTimestamp_DESC_NULLS_FIRST'
   | 'blockTimestamp_DESC_NULLS_LAST'
   | 'transactionHash_ASC'
   | 'transactionHash_DESC'
   | 'transactionHash_ASC_NULLS_FIRST'
+  | 'transactionHash_ASC_NULLS_LAST'
+  | 'transactionHash_DESC_NULLS_FIRST'
   | 'transactionHash_DESC_NULLS_LAST'
   | 'treeNumber_ASC'
   | 'treeNumber_DESC'
   | 'treeNumber_ASC_NULLS_FIRST'
+  | 'treeNumber_ASC_NULLS_LAST'
+  | 'treeNumber_DESC_NULLS_FIRST'
   | 'treeNumber_DESC_NULLS_LAST'
   | 'batchStartTreePosition_ASC'
   | 'batchStartTreePosition_DESC'
   | 'batchStartTreePosition_ASC_NULLS_FIRST'
+  | 'batchStartTreePosition_ASC_NULLS_LAST'
+  | 'batchStartTreePosition_DESC_NULLS_FIRST'
   | 'batchStartTreePosition_DESC_NULLS_LAST'
   | 'treePosition_ASC'
   | 'treePosition_DESC'
   | 'treePosition_ASC_NULLS_FIRST'
+  | 'treePosition_ASC_NULLS_LAST'
+  | 'treePosition_DESC_NULLS_FIRST'
   | 'treePosition_DESC_NULLS_LAST'
   | 'commitmentType_ASC'
   | 'commitmentType_DESC'
   | 'commitmentType_ASC_NULLS_FIRST'
+  | 'commitmentType_ASC_NULLS_LAST'
+  | 'commitmentType_DESC_NULLS_FIRST'
   | 'commitmentType_DESC_NULLS_LAST'
   | 'hash_ASC'
   | 'hash_DESC'
   | 'hash_ASC_NULLS_FIRST'
+  | 'hash_ASC_NULLS_LAST'
+  | 'hash_DESC_NULLS_FIRST'
   | 'hash_DESC_NULLS_LAST'
   | 'ciphertext_id_ASC'
   | 'ciphertext_id_DESC'
   | 'ciphertext_id_ASC_NULLS_FIRST'
+  | 'ciphertext_id_ASC_NULLS_LAST'
+  | 'ciphertext_id_DESC_NULLS_FIRST'
   | 'ciphertext_id_DESC_NULLS_LAST';
 
 export type LegacyEncryptedCommitmentsConnection = {
@@ -1473,58 +1533,86 @@ export type ShieldCommitmentOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'blockNumber_ASC'
   | 'blockNumber_DESC'
   | 'blockNumber_ASC_NULLS_FIRST'
+  | 'blockNumber_ASC_NULLS_LAST'
+  | 'blockNumber_DESC_NULLS_FIRST'
   | 'blockNumber_DESC_NULLS_LAST'
   | 'blockTimestamp_ASC'
   | 'blockTimestamp_DESC'
   | 'blockTimestamp_ASC_NULLS_FIRST'
+  | 'blockTimestamp_ASC_NULLS_LAST'
+  | 'blockTimestamp_DESC_NULLS_FIRST'
   | 'blockTimestamp_DESC_NULLS_LAST'
   | 'transactionHash_ASC'
   | 'transactionHash_DESC'
   | 'transactionHash_ASC_NULLS_FIRST'
+  | 'transactionHash_ASC_NULLS_LAST'
+  | 'transactionHash_DESC_NULLS_FIRST'
   | 'transactionHash_DESC_NULLS_LAST'
   | 'treeNumber_ASC'
   | 'treeNumber_DESC'
   | 'treeNumber_ASC_NULLS_FIRST'
+  | 'treeNumber_ASC_NULLS_LAST'
+  | 'treeNumber_DESC_NULLS_FIRST'
   | 'treeNumber_DESC_NULLS_LAST'
   | 'batchStartTreePosition_ASC'
   | 'batchStartTreePosition_DESC'
   | 'batchStartTreePosition_ASC_NULLS_FIRST'
+  | 'batchStartTreePosition_ASC_NULLS_LAST'
+  | 'batchStartTreePosition_DESC_NULLS_FIRST'
   | 'batchStartTreePosition_DESC_NULLS_LAST'
   | 'treePosition_ASC'
   | 'treePosition_DESC'
   | 'treePosition_ASC_NULLS_FIRST'
+  | 'treePosition_ASC_NULLS_LAST'
+  | 'treePosition_DESC_NULLS_FIRST'
   | 'treePosition_DESC_NULLS_LAST'
   | 'commitmentType_ASC'
   | 'commitmentType_DESC'
   | 'commitmentType_ASC_NULLS_FIRST'
+  | 'commitmentType_ASC_NULLS_LAST'
+  | 'commitmentType_DESC_NULLS_FIRST'
   | 'commitmentType_DESC_NULLS_LAST'
   | 'hash_ASC'
   | 'hash_DESC'
   | 'hash_ASC_NULLS_FIRST'
+  | 'hash_ASC_NULLS_LAST'
+  | 'hash_DESC_NULLS_FIRST'
   | 'hash_DESC_NULLS_LAST'
   | 'preimage_id_ASC'
   | 'preimage_id_DESC'
   | 'preimage_id_ASC_NULLS_FIRST'
+  | 'preimage_id_ASC_NULLS_LAST'
+  | 'preimage_id_DESC_NULLS_FIRST'
   | 'preimage_id_DESC_NULLS_LAST'
   | 'preimage_npk_ASC'
   | 'preimage_npk_DESC'
   | 'preimage_npk_ASC_NULLS_FIRST'
+  | 'preimage_npk_ASC_NULLS_LAST'
+  | 'preimage_npk_DESC_NULLS_FIRST'
   | 'preimage_npk_DESC_NULLS_LAST'
   | 'preimage_value_ASC'
   | 'preimage_value_DESC'
   | 'preimage_value_ASC_NULLS_FIRST'
+  | 'preimage_value_ASC_NULLS_LAST'
+  | 'preimage_value_DESC_NULLS_FIRST'
   | 'preimage_value_DESC_NULLS_LAST'
   | 'shieldKey_ASC'
   | 'shieldKey_DESC'
   | 'shieldKey_ASC_NULLS_FIRST'
+  | 'shieldKey_ASC_NULLS_LAST'
+  | 'shieldKey_DESC_NULLS_FIRST'
   | 'shieldKey_DESC_NULLS_LAST'
   | 'fee_ASC'
   | 'fee_DESC'
   | 'fee_ASC_NULLS_FIRST'
+  | 'fee_ASC_NULLS_LAST'
+  | 'fee_DESC_NULLS_FIRST'
   | 'fee_DESC_NULLS_LAST';
 
 export type ShieldCommitmentsConnection = {
@@ -1641,58 +1729,86 @@ export type TransactCommitmentOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'blockNumber_ASC'
   | 'blockNumber_DESC'
   | 'blockNumber_ASC_NULLS_FIRST'
+  | 'blockNumber_ASC_NULLS_LAST'
+  | 'blockNumber_DESC_NULLS_FIRST'
   | 'blockNumber_DESC_NULLS_LAST'
   | 'blockTimestamp_ASC'
   | 'blockTimestamp_DESC'
   | 'blockTimestamp_ASC_NULLS_FIRST'
+  | 'blockTimestamp_ASC_NULLS_LAST'
+  | 'blockTimestamp_DESC_NULLS_FIRST'
   | 'blockTimestamp_DESC_NULLS_LAST'
   | 'transactionHash_ASC'
   | 'transactionHash_DESC'
   | 'transactionHash_ASC_NULLS_FIRST'
+  | 'transactionHash_ASC_NULLS_LAST'
+  | 'transactionHash_DESC_NULLS_FIRST'
   | 'transactionHash_DESC_NULLS_LAST'
   | 'treeNumber_ASC'
   | 'treeNumber_DESC'
   | 'treeNumber_ASC_NULLS_FIRST'
+  | 'treeNumber_ASC_NULLS_LAST'
+  | 'treeNumber_DESC_NULLS_FIRST'
   | 'treeNumber_DESC_NULLS_LAST'
   | 'batchStartTreePosition_ASC'
   | 'batchStartTreePosition_DESC'
   | 'batchStartTreePosition_ASC_NULLS_FIRST'
+  | 'batchStartTreePosition_ASC_NULLS_LAST'
+  | 'batchStartTreePosition_DESC_NULLS_FIRST'
   | 'batchStartTreePosition_DESC_NULLS_LAST'
   | 'treePosition_ASC'
   | 'treePosition_DESC'
   | 'treePosition_ASC_NULLS_FIRST'
+  | 'treePosition_ASC_NULLS_LAST'
+  | 'treePosition_DESC_NULLS_FIRST'
   | 'treePosition_DESC_NULLS_LAST'
   | 'commitmentType_ASC'
   | 'commitmentType_DESC'
   | 'commitmentType_ASC_NULLS_FIRST'
+  | 'commitmentType_ASC_NULLS_LAST'
+  | 'commitmentType_DESC_NULLS_FIRST'
   | 'commitmentType_DESC_NULLS_LAST'
   | 'hash_ASC'
   | 'hash_DESC'
   | 'hash_ASC_NULLS_FIRST'
+  | 'hash_ASC_NULLS_LAST'
+  | 'hash_DESC_NULLS_FIRST'
   | 'hash_DESC_NULLS_LAST'
   | 'ciphertext_id_ASC'
   | 'ciphertext_id_DESC'
   | 'ciphertext_id_ASC_NULLS_FIRST'
+  | 'ciphertext_id_ASC_NULLS_LAST'
+  | 'ciphertext_id_DESC_NULLS_FIRST'
   | 'ciphertext_id_DESC_NULLS_LAST'
   | 'ciphertext_blindedSenderViewingKey_ASC'
   | 'ciphertext_blindedSenderViewingKey_DESC'
   | 'ciphertext_blindedSenderViewingKey_ASC_NULLS_FIRST'
+  | 'ciphertext_blindedSenderViewingKey_ASC_NULLS_LAST'
+  | 'ciphertext_blindedSenderViewingKey_DESC_NULLS_FIRST'
   | 'ciphertext_blindedSenderViewingKey_DESC_NULLS_LAST'
   | 'ciphertext_blindedReceiverViewingKey_ASC'
   | 'ciphertext_blindedReceiverViewingKey_DESC'
   | 'ciphertext_blindedReceiverViewingKey_ASC_NULLS_FIRST'
+  | 'ciphertext_blindedReceiverViewingKey_ASC_NULLS_LAST'
+  | 'ciphertext_blindedReceiverViewingKey_DESC_NULLS_FIRST'
   | 'ciphertext_blindedReceiverViewingKey_DESC_NULLS_LAST'
   | 'ciphertext_annotationData_ASC'
   | 'ciphertext_annotationData_DESC'
   | 'ciphertext_annotationData_ASC_NULLS_FIRST'
+  | 'ciphertext_annotationData_ASC_NULLS_LAST'
+  | 'ciphertext_annotationData_DESC_NULLS_FIRST'
   | 'ciphertext_annotationData_DESC_NULLS_LAST'
   | 'ciphertext_memo_ASC'
   | 'ciphertext_memo_DESC'
   | 'ciphertext_memo_ASC_NULLS_FIRST'
+  | 'ciphertext_memo_ASC_NULLS_LAST'
+  | 'ciphertext_memo_DESC_NULLS_FIRST'
   | 'ciphertext_memo_DESC_NULLS_LAST';
 
 export type TransactCommitmentsConnection = {
@@ -1797,50 +1913,74 @@ export type UnshieldOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'blockNumber_ASC'
   | 'blockNumber_DESC'
   | 'blockNumber_ASC_NULLS_FIRST'
+  | 'blockNumber_ASC_NULLS_LAST'
+  | 'blockNumber_DESC_NULLS_FIRST'
   | 'blockNumber_DESC_NULLS_LAST'
   | 'blockTimestamp_ASC'
   | 'blockTimestamp_DESC'
   | 'blockTimestamp_ASC_NULLS_FIRST'
+  | 'blockTimestamp_ASC_NULLS_LAST'
+  | 'blockTimestamp_DESC_NULLS_FIRST'
   | 'blockTimestamp_DESC_NULLS_LAST'
   | 'transactionHash_ASC'
   | 'transactionHash_DESC'
   | 'transactionHash_ASC_NULLS_FIRST'
+  | 'transactionHash_ASC_NULLS_LAST'
+  | 'transactionHash_DESC_NULLS_FIRST'
   | 'transactionHash_DESC_NULLS_LAST'
   | 'to_ASC'
   | 'to_DESC'
   | 'to_ASC_NULLS_FIRST'
+  | 'to_ASC_NULLS_LAST'
+  | 'to_DESC_NULLS_FIRST'
   | 'to_DESC_NULLS_LAST'
   | 'token_id_ASC'
   | 'token_id_DESC'
   | 'token_id_ASC_NULLS_FIRST'
+  | 'token_id_ASC_NULLS_LAST'
+  | 'token_id_DESC_NULLS_FIRST'
   | 'token_id_DESC_NULLS_LAST'
   | 'token_tokenType_ASC'
   | 'token_tokenType_DESC'
   | 'token_tokenType_ASC_NULLS_FIRST'
+  | 'token_tokenType_ASC_NULLS_LAST'
+  | 'token_tokenType_DESC_NULLS_FIRST'
   | 'token_tokenType_DESC_NULLS_LAST'
   | 'token_tokenAddress_ASC'
   | 'token_tokenAddress_DESC'
   | 'token_tokenAddress_ASC_NULLS_FIRST'
+  | 'token_tokenAddress_ASC_NULLS_LAST'
+  | 'token_tokenAddress_DESC_NULLS_FIRST'
   | 'token_tokenAddress_DESC_NULLS_LAST'
   | 'token_tokenSubID_ASC'
   | 'token_tokenSubID_DESC'
   | 'token_tokenSubID_ASC_NULLS_FIRST'
+  | 'token_tokenSubID_ASC_NULLS_LAST'
+  | 'token_tokenSubID_DESC_NULLS_FIRST'
   | 'token_tokenSubID_DESC_NULLS_LAST'
   | 'amount_ASC'
   | 'amount_DESC'
   | 'amount_ASC_NULLS_FIRST'
+  | 'amount_ASC_NULLS_LAST'
+  | 'amount_DESC_NULLS_FIRST'
   | 'amount_DESC_NULLS_LAST'
   | 'fee_ASC'
   | 'fee_DESC'
   | 'fee_ASC_NULLS_FIRST'
+  | 'fee_ASC_NULLS_LAST'
+  | 'fee_DESC_NULLS_FIRST'
   | 'fee_DESC_NULLS_LAST'
   | 'eventLogIndex_ASC'
   | 'eventLogIndex_DESC'
   | 'eventLogIndex_ASC_NULLS_FIRST'
+  | 'eventLogIndex_ASC_NULLS_LAST'
+  | 'eventLogIndex_DESC_NULLS_FIRST'
   | 'eventLogIndex_DESC_NULLS_LAST';
 
 export type UnshieldsConnection = {
@@ -1922,26 +2062,38 @@ export type NullifierOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'blockNumber_ASC'
   | 'blockNumber_DESC'
   | 'blockNumber_ASC_NULLS_FIRST'
+  | 'blockNumber_ASC_NULLS_LAST'
+  | 'blockNumber_DESC_NULLS_FIRST'
   | 'blockNumber_DESC_NULLS_LAST'
   | 'blockTimestamp_ASC'
   | 'blockTimestamp_DESC'
   | 'blockTimestamp_ASC_NULLS_FIRST'
+  | 'blockTimestamp_ASC_NULLS_LAST'
+  | 'blockTimestamp_DESC_NULLS_FIRST'
   | 'blockTimestamp_DESC_NULLS_LAST'
   | 'transactionHash_ASC'
   | 'transactionHash_DESC'
   | 'transactionHash_ASC_NULLS_FIRST'
+  | 'transactionHash_ASC_NULLS_LAST'
+  | 'transactionHash_DESC_NULLS_FIRST'
   | 'transactionHash_DESC_NULLS_LAST'
   | 'treeNumber_ASC'
   | 'treeNumber_DESC'
   | 'treeNumber_ASC_NULLS_FIRST'
+  | 'treeNumber_ASC_NULLS_LAST'
+  | 'treeNumber_DESC_NULLS_FIRST'
   | 'treeNumber_DESC_NULLS_LAST'
   | 'nullifier_ASC'
   | 'nullifier_DESC'
   | 'nullifier_ASC_NULLS_FIRST'
+  | 'nullifier_ASC_NULLS_LAST'
+  | 'nullifier_DESC_NULLS_FIRST'
   | 'nullifier_DESC_NULLS_LAST';
 
 export type NullifiersConnection = {
@@ -2101,70 +2253,104 @@ export type TransactionOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'blockNumber_ASC'
   | 'blockNumber_DESC'
   | 'blockNumber_ASC_NULLS_FIRST'
+  | 'blockNumber_ASC_NULLS_LAST'
+  | 'blockNumber_DESC_NULLS_FIRST'
   | 'blockNumber_DESC_NULLS_LAST'
   | 'transactionHash_ASC'
   | 'transactionHash_DESC'
   | 'transactionHash_ASC_NULLS_FIRST'
+  | 'transactionHash_ASC_NULLS_LAST'
+  | 'transactionHash_DESC_NULLS_FIRST'
   | 'transactionHash_DESC_NULLS_LAST'
   | 'merkleRoot_ASC'
   | 'merkleRoot_DESC'
   | 'merkleRoot_ASC_NULLS_FIRST'
+  | 'merkleRoot_ASC_NULLS_LAST'
+  | 'merkleRoot_DESC_NULLS_FIRST'
   | 'merkleRoot_DESC_NULLS_LAST'
   | 'boundParamsHash_ASC'
   | 'boundParamsHash_DESC'
   | 'boundParamsHash_ASC_NULLS_FIRST'
+  | 'boundParamsHash_ASC_NULLS_LAST'
+  | 'boundParamsHash_DESC_NULLS_FIRST'
   | 'boundParamsHash_DESC_NULLS_LAST'
   | 'hasUnshield_ASC'
   | 'hasUnshield_DESC'
   | 'hasUnshield_ASC_NULLS_FIRST'
+  | 'hasUnshield_ASC_NULLS_LAST'
+  | 'hasUnshield_DESC_NULLS_FIRST'
   | 'hasUnshield_DESC_NULLS_LAST'
   | 'utxoTreeIn_ASC'
   | 'utxoTreeIn_DESC'
   | 'utxoTreeIn_ASC_NULLS_FIRST'
+  | 'utxoTreeIn_ASC_NULLS_LAST'
+  | 'utxoTreeIn_DESC_NULLS_FIRST'
   | 'utxoTreeIn_DESC_NULLS_LAST'
   | 'utxoTreeOut_ASC'
   | 'utxoTreeOut_DESC'
   | 'utxoTreeOut_ASC_NULLS_FIRST'
+  | 'utxoTreeOut_ASC_NULLS_LAST'
+  | 'utxoTreeOut_DESC_NULLS_FIRST'
   | 'utxoTreeOut_DESC_NULLS_LAST'
   | 'utxoBatchStartPositionOut_ASC'
   | 'utxoBatchStartPositionOut_DESC'
   | 'utxoBatchStartPositionOut_ASC_NULLS_FIRST'
+  | 'utxoBatchStartPositionOut_ASC_NULLS_LAST'
+  | 'utxoBatchStartPositionOut_DESC_NULLS_FIRST'
   | 'utxoBatchStartPositionOut_DESC_NULLS_LAST'
   | 'unshieldToken_id_ASC'
   | 'unshieldToken_id_DESC'
   | 'unshieldToken_id_ASC_NULLS_FIRST'
+  | 'unshieldToken_id_ASC_NULLS_LAST'
+  | 'unshieldToken_id_DESC_NULLS_FIRST'
   | 'unshieldToken_id_DESC_NULLS_LAST'
   | 'unshieldToken_tokenType_ASC'
   | 'unshieldToken_tokenType_DESC'
   | 'unshieldToken_tokenType_ASC_NULLS_FIRST'
+  | 'unshieldToken_tokenType_ASC_NULLS_LAST'
+  | 'unshieldToken_tokenType_DESC_NULLS_FIRST'
   | 'unshieldToken_tokenType_DESC_NULLS_LAST'
   | 'unshieldToken_tokenAddress_ASC'
   | 'unshieldToken_tokenAddress_DESC'
   | 'unshieldToken_tokenAddress_ASC_NULLS_FIRST'
+  | 'unshieldToken_tokenAddress_ASC_NULLS_LAST'
+  | 'unshieldToken_tokenAddress_DESC_NULLS_FIRST'
   | 'unshieldToken_tokenAddress_DESC_NULLS_LAST'
   | 'unshieldToken_tokenSubID_ASC'
   | 'unshieldToken_tokenSubID_DESC'
   | 'unshieldToken_tokenSubID_ASC_NULLS_FIRST'
+  | 'unshieldToken_tokenSubID_ASC_NULLS_LAST'
+  | 'unshieldToken_tokenSubID_DESC_NULLS_FIRST'
   | 'unshieldToken_tokenSubID_DESC_NULLS_LAST'
   | 'unshieldToAddress_ASC'
   | 'unshieldToAddress_DESC'
   | 'unshieldToAddress_ASC_NULLS_FIRST'
+  | 'unshieldToAddress_ASC_NULLS_LAST'
+  | 'unshieldToAddress_DESC_NULLS_FIRST'
   | 'unshieldToAddress_DESC_NULLS_LAST'
   | 'unshieldValue_ASC'
   | 'unshieldValue_DESC'
   | 'unshieldValue_ASC_NULLS_FIRST'
+  | 'unshieldValue_ASC_NULLS_LAST'
+  | 'unshieldValue_DESC_NULLS_FIRST'
   | 'unshieldValue_DESC_NULLS_LAST'
   | 'blockTimestamp_ASC'
   | 'blockTimestamp_DESC'
   | 'blockTimestamp_ASC_NULLS_FIRST'
+  | 'blockTimestamp_ASC_NULLS_LAST'
+  | 'blockTimestamp_DESC_NULLS_FIRST'
   | 'blockTimestamp_DESC_NULLS_LAST'
   | 'verificationHash_ASC'
   | 'verificationHash_DESC'
   | 'verificationHash_ASC_NULLS_FIRST'
+  | 'verificationHash_ASC_NULLS_LAST'
+  | 'verificationHash_DESC_NULLS_FIRST'
   | 'verificationHash_DESC_NULLS_LAST';
 
 export type TransactionsConnection = {
@@ -2212,10 +2398,14 @@ export type VerificationHashOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'verificationHash_ASC'
   | 'verificationHash_DESC'
   | 'verificationHash_ASC_NULLS_FIRST'
+  | 'verificationHash_ASC_NULLS_LAST'
+  | 'verificationHash_DESC_NULLS_FIRST'
   | 'verificationHash_DESC_NULLS_LAST';
 
 export type VerificationHashesConnection = {
@@ -2279,14 +2469,20 @@ export type CommitmentBatchEventNewOrderByInput =
   | 'id_ASC'
   | 'id_DESC'
   | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
   | 'id_DESC_NULLS_LAST'
   | 'treeNumber_ASC'
   | 'treeNumber_DESC'
   | 'treeNumber_ASC_NULLS_FIRST'
+  | 'treeNumber_ASC_NULLS_LAST'
+  | 'treeNumber_DESC_NULLS_FIRST'
   | 'treeNumber_DESC_NULLS_LAST'
   | 'batchStartTreePosition_ASC'
   | 'batchStartTreePosition_DESC'
   | 'batchStartTreePosition_ASC_NULLS_FIRST'
+  | 'batchStartTreePosition_ASC_NULLS_LAST'
+  | 'batchStartTreePosition_DESC_NULLS_FIRST'
   | 'batchStartTreePosition_DESC_NULLS_LAST';
 
 export type CommitmentBatchEventNewsConnection = {
@@ -2297,6 +2493,316 @@ export type CommitmentBatchEventNewsConnection = {
 
 export type CommitmentBatchEventNewEdge = {
   node: CommitmentBatchEventNew;
+  cursor: Scalars['String'];
+};
+
+export type EVMTransaction = {
+  id: Scalars['String'];
+  hash: Scalars['Bytes'];
+  index: Scalars['Int'];
+  from: Scalars['Bytes'];
+  block: EVMBlock;
+  actions: Array<Maybe<Array<Maybe<RailgunAction>>>>;
+};
+
+export type EVMBlock = {
+  id: Scalars['String'];
+  number: Scalars['BigInt'];
+  timestamp: Scalars['BigInt'];
+  hash: Scalars['Bytes'];
+  transactions: Array<EVMTransaction>;
+};
+
+
+export type EVMBlocktransactionsArgs = {
+  where?: InputMaybe<EVMTransactionWhereInput>;
+  orderBy?: InputMaybe<Array<EVMTransactionOrderByInput>>;
+  offset?: InputMaybe<Scalars['Int']>;
+  limit?: InputMaybe<Scalars['Int']>;
+};
+
+export type EVMTransactionWhereInput = {
+  id_isNull?: InputMaybe<Scalars['Boolean']>;
+  id_eq?: InputMaybe<Scalars['String']>;
+  id_not_eq?: InputMaybe<Scalars['String']>;
+  id_gt?: InputMaybe<Scalars['String']>;
+  id_gte?: InputMaybe<Scalars['String']>;
+  id_lt?: InputMaybe<Scalars['String']>;
+  id_lte?: InputMaybe<Scalars['String']>;
+  id_in?: InputMaybe<Array<Scalars['String']>>;
+  id_not_in?: InputMaybe<Array<Scalars['String']>>;
+  id_contains?: InputMaybe<Scalars['String']>;
+  id_not_contains?: InputMaybe<Scalars['String']>;
+  id_containsInsensitive?: InputMaybe<Scalars['String']>;
+  id_not_containsInsensitive?: InputMaybe<Scalars['String']>;
+  id_startsWith?: InputMaybe<Scalars['String']>;
+  id_not_startsWith?: InputMaybe<Scalars['String']>;
+  id_endsWith?: InputMaybe<Scalars['String']>;
+  id_not_endsWith?: InputMaybe<Scalars['String']>;
+  hash_isNull?: InputMaybe<Scalars['Boolean']>;
+  hash_eq?: InputMaybe<Scalars['Bytes']>;
+  hash_not_eq?: InputMaybe<Scalars['Bytes']>;
+  index_isNull?: InputMaybe<Scalars['Boolean']>;
+  index_eq?: InputMaybe<Scalars['Int']>;
+  index_not_eq?: InputMaybe<Scalars['Int']>;
+  index_gt?: InputMaybe<Scalars['Int']>;
+  index_gte?: InputMaybe<Scalars['Int']>;
+  index_lt?: InputMaybe<Scalars['Int']>;
+  index_lte?: InputMaybe<Scalars['Int']>;
+  index_in?: InputMaybe<Array<Scalars['Int']>>;
+  index_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  from_isNull?: InputMaybe<Scalars['Boolean']>;
+  from_eq?: InputMaybe<Scalars['Bytes']>;
+  from_not_eq?: InputMaybe<Scalars['Bytes']>;
+  block_isNull?: InputMaybe<Scalars['Boolean']>;
+  block?: InputMaybe<EVMBlockWhereInput>;
+  actions_isNull?: InputMaybe<Scalars['Boolean']>;
+  AND?: InputMaybe<Array<EVMTransactionWhereInput>>;
+  OR?: InputMaybe<Array<EVMTransactionWhereInput>>;
+};
+
+export type EVMBlockWhereInput = {
+  id_isNull?: InputMaybe<Scalars['Boolean']>;
+  id_eq?: InputMaybe<Scalars['String']>;
+  id_not_eq?: InputMaybe<Scalars['String']>;
+  id_gt?: InputMaybe<Scalars['String']>;
+  id_gte?: InputMaybe<Scalars['String']>;
+  id_lt?: InputMaybe<Scalars['String']>;
+  id_lte?: InputMaybe<Scalars['String']>;
+  id_in?: InputMaybe<Array<Scalars['String']>>;
+  id_not_in?: InputMaybe<Array<Scalars['String']>>;
+  id_contains?: InputMaybe<Scalars['String']>;
+  id_not_contains?: InputMaybe<Scalars['String']>;
+  id_containsInsensitive?: InputMaybe<Scalars['String']>;
+  id_not_containsInsensitive?: InputMaybe<Scalars['String']>;
+  id_startsWith?: InputMaybe<Scalars['String']>;
+  id_not_startsWith?: InputMaybe<Scalars['String']>;
+  id_endsWith?: InputMaybe<Scalars['String']>;
+  id_not_endsWith?: InputMaybe<Scalars['String']>;
+  number_isNull?: InputMaybe<Scalars['Boolean']>;
+  number_eq?: InputMaybe<Scalars['BigInt']>;
+  number_not_eq?: InputMaybe<Scalars['BigInt']>;
+  number_gt?: InputMaybe<Scalars['BigInt']>;
+  number_gte?: InputMaybe<Scalars['BigInt']>;
+  number_lt?: InputMaybe<Scalars['BigInt']>;
+  number_lte?: InputMaybe<Scalars['BigInt']>;
+  number_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  number_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  timestamp_isNull?: InputMaybe<Scalars['Boolean']>;
+  timestamp_eq?: InputMaybe<Scalars['BigInt']>;
+  timestamp_not_eq?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  hash_isNull?: InputMaybe<Scalars['Boolean']>;
+  hash_eq?: InputMaybe<Scalars['Bytes']>;
+  hash_not_eq?: InputMaybe<Scalars['Bytes']>;
+  transactions_every?: InputMaybe<EVMTransactionWhereInput>;
+  transactions_some?: InputMaybe<EVMTransactionWhereInput>;
+  transactions_none?: InputMaybe<EVMTransactionWhereInput>;
+  AND?: InputMaybe<Array<EVMBlockWhereInput>>;
+  OR?: InputMaybe<Array<EVMBlockWhereInput>>;
+};
+
+export type EVMTransactionOrderByInput =
+  | 'id_ASC'
+  | 'id_DESC'
+  | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
+  | 'id_DESC_NULLS_LAST'
+  | 'hash_ASC'
+  | 'hash_DESC'
+  | 'hash_ASC_NULLS_FIRST'
+  | 'hash_ASC_NULLS_LAST'
+  | 'hash_DESC_NULLS_FIRST'
+  | 'hash_DESC_NULLS_LAST'
+  | 'index_ASC'
+  | 'index_DESC'
+  | 'index_ASC_NULLS_FIRST'
+  | 'index_ASC_NULLS_LAST'
+  | 'index_DESC_NULLS_FIRST'
+  | 'index_DESC_NULLS_LAST'
+  | 'from_ASC'
+  | 'from_DESC'
+  | 'from_ASC_NULLS_FIRST'
+  | 'from_ASC_NULLS_LAST'
+  | 'from_DESC_NULLS_FIRST'
+  | 'from_DESC_NULLS_LAST'
+  | 'block_id_ASC'
+  | 'block_id_DESC'
+  | 'block_id_ASC_NULLS_FIRST'
+  | 'block_id_ASC_NULLS_LAST'
+  | 'block_id_DESC_NULLS_FIRST'
+  | 'block_id_DESC_NULLS_LAST'
+  | 'block_number_ASC'
+  | 'block_number_DESC'
+  | 'block_number_ASC_NULLS_FIRST'
+  | 'block_number_ASC_NULLS_LAST'
+  | 'block_number_DESC_NULLS_FIRST'
+  | 'block_number_DESC_NULLS_LAST'
+  | 'block_timestamp_ASC'
+  | 'block_timestamp_DESC'
+  | 'block_timestamp_ASC_NULLS_FIRST'
+  | 'block_timestamp_ASC_NULLS_LAST'
+  | 'block_timestamp_DESC_NULLS_FIRST'
+  | 'block_timestamp_DESC_NULLS_LAST'
+  | 'block_hash_ASC'
+  | 'block_hash_DESC'
+  | 'block_hash_ASC_NULLS_FIRST'
+  | 'block_hash_ASC_NULLS_LAST'
+  | 'block_hash_DESC_NULLS_FIRST'
+  | 'block_hash_DESC_NULLS_LAST';
+
+export type RailgunAction = RailgunTransaction | RailgunShield | RailgunUnshield;
+
+export type RailgunTransaction = {
+  actionType?: Maybe<ActionType>;
+  txID: Scalars['Bytes'];
+  nullifiers: Array<Scalars['Bytes']>;
+  commitments?: Maybe<Array<Maybe<RailgunTCommitment>>>;
+  unshieldCommitment?: Maybe<Scalars['Bytes']>;
+  boundParamsHash: Scalars['Bytes'];
+  utxoBatchStartPositionOut: Scalars['BigInt'];
+  utxoTreeIn: Scalars['BigInt'];
+  utxoTreeOut: Scalars['BigInt'];
+  hasUnshield: Scalars['Boolean'];
+  unshieldToAddress?: Maybe<Scalars['Bytes']>;
+  unshieldToken: TokenInfo;
+  unshieldValue?: Maybe<Scalars['BigInt']>;
+};
+
+export type ActionType =
+  | 'CommitmentBatch'
+  | 'GeneratedCommitmentBatch'
+  | 'Shield'
+  | 'Transact'
+  | 'Unshield';
+
+export type RailgunTCommitment = RailgunTransactCommitment | RailgunEncryptedCommitment;
+
+export type RailgunTransactCommitment = {
+  hash: Scalars['Bytes'];
+  ciphertext: RailgunCiphertext;
+  blindedSenderViewingKey: Scalars['Bytes'];
+  blindedReceiverViewingKey: Scalars['Bytes'];
+  annotationData: Scalars['Bytes'];
+  memo: Array<Scalars['Bytes']>;
+  treeNumber: Scalars['Int'];
+  treePosition: Scalars['Int'];
+};
+
+export type RailgunCiphertext = {
+  iv: Scalars['Bytes'];
+  tag: Scalars['Bytes'];
+  data: Array<Scalars['Bytes']>;
+};
+
+export type RailgunEncryptedCommitment = {
+  hash: Scalars['Bytes'];
+  ciphertext: RailgunCiphertext;
+  memo: Array<Scalars['Bytes']>;
+  ephemeralKeys: Array<Scalars['Bytes']>;
+  treeNumber: Scalars['Int'];
+  treePosition: Scalars['Int'];
+};
+
+export type TokenInfo = {
+  id: Scalars['String'];
+  tokenType: TokenType;
+  tokenAddress: Scalars['Bytes'];
+  tokenSubID: Scalars['String'];
+};
+
+export type RailgunShield = {
+  actionType?: Maybe<ActionType>;
+  batchStartTreePosition: Scalars['Int'];
+  commitment?: Maybe<RailgunSCommitment>;
+};
+
+export type RailgunSCommitment = RailgunGeneratedCommitment | RailgunShieldCommitment;
+
+export type RailgunGeneratedCommitment = {
+  hash: Scalars['Bytes'];
+  treeNumber: Scalars['Int'];
+  treePosition: Scalars['Int'];
+  preimage: RailgunCommitmentPreimage;
+  encryptedRandom: Array<Scalars['Bytes']>;
+};
+
+export type RailgunCommitmentPreimage = {
+  npk: Scalars['Bytes'];
+  token: TokenInfo;
+  value: Scalars['BigInt'];
+};
+
+export type RailgunShieldCommitment = {
+  hash: Scalars['Bytes'];
+  treeNumber: Scalars['Int'];
+  treePosition: Scalars['Int'];
+  preimage: RailgunCommitmentPreimage;
+  encryptedBundle: Array<Scalars['Bytes']>;
+  shieldKey: Scalars['Bytes'];
+  fee?: Maybe<Scalars['BigInt']>;
+};
+
+export type RailgunUnshield = {
+  actionType?: Maybe<ActionType>;
+  to: Scalars['Bytes'];
+  token: TokenInfo;
+  amount: Scalars['BigInt'];
+  fee: Scalars['BigInt'];
+  eventLogIndex: Scalars['Int'];
+};
+
+export type EVMTransactionsConnection = {
+  edges: Array<EVMTransactionEdge>;
+  pageInfo: PageInfo;
+  totalCount: Scalars['Int'];
+};
+
+export type EVMTransactionEdge = {
+  node: EVMTransaction;
+  cursor: Scalars['String'];
+};
+
+export type EVMBlockOrderByInput =
+  | 'id_ASC'
+  | 'id_DESC'
+  | 'id_ASC_NULLS_FIRST'
+  | 'id_ASC_NULLS_LAST'
+  | 'id_DESC_NULLS_FIRST'
+  | 'id_DESC_NULLS_LAST'
+  | 'number_ASC'
+  | 'number_DESC'
+  | 'number_ASC_NULLS_FIRST'
+  | 'number_ASC_NULLS_LAST'
+  | 'number_DESC_NULLS_FIRST'
+  | 'number_DESC_NULLS_LAST'
+  | 'timestamp_ASC'
+  | 'timestamp_DESC'
+  | 'timestamp_ASC_NULLS_FIRST'
+  | 'timestamp_ASC_NULLS_LAST'
+  | 'timestamp_DESC_NULLS_FIRST'
+  | 'timestamp_DESC_NULLS_LAST'
+  | 'hash_ASC'
+  | 'hash_DESC'
+  | 'hash_ASC_NULLS_FIRST'
+  | 'hash_ASC_NULLS_LAST'
+  | 'hash_DESC_NULLS_FIRST'
+  | 'hash_DESC_NULLS_LAST';
+
+export type EVMBlocksConnection = {
+  edges: Array<EVMBlockEdge>;
+  pageInfo: PageInfo;
+  totalCount: Scalars['Int'];
+};
+
+export type EVMBlockEdge = {
+  node: EVMBlock;
   cursor: Scalars['String'];
 };
 
@@ -2311,15 +2817,11 @@ export type SquidStatus = {
   /** null **/
   tokenById: InContextSdkMethod<Query['tokenById'], QuerytokenByIdArgs, MeshContext>,
   /** null **/
-  tokenByUniqueInput: InContextSdkMethod<Query['tokenByUniqueInput'], QuerytokenByUniqueInputArgs, MeshContext>,
-  /** null **/
   tokensConnection: InContextSdkMethod<Query['tokensConnection'], QuerytokensConnectionArgs, MeshContext>,
   /** null **/
   commitmentPreimages: InContextSdkMethod<Query['commitmentPreimages'], QuerycommitmentPreimagesArgs, MeshContext>,
   /** null **/
   commitmentPreimageById: InContextSdkMethod<Query['commitmentPreimageById'], QuerycommitmentPreimageByIdArgs, MeshContext>,
-  /** null **/
-  commitmentPreimageByUniqueInput: InContextSdkMethod<Query['commitmentPreimageByUniqueInput'], QuerycommitmentPreimageByUniqueInputArgs, MeshContext>,
   /** null **/
   commitmentPreimagesConnection: InContextSdkMethod<Query['commitmentPreimagesConnection'], QuerycommitmentPreimagesConnectionArgs, MeshContext>,
   /** null **/
@@ -2327,15 +2829,11 @@ export type SquidStatus = {
   /** null **/
   ciphertextById: InContextSdkMethod<Query['ciphertextById'], QueryciphertextByIdArgs, MeshContext>,
   /** null **/
-  ciphertextByUniqueInput: InContextSdkMethod<Query['ciphertextByUniqueInput'], QueryciphertextByUniqueInputArgs, MeshContext>,
-  /** null **/
   ciphertextsConnection: InContextSdkMethod<Query['ciphertextsConnection'], QueryciphertextsConnectionArgs, MeshContext>,
   /** null **/
   legacyCommitmentCiphertexts: InContextSdkMethod<Query['legacyCommitmentCiphertexts'], QuerylegacyCommitmentCiphertextsArgs, MeshContext>,
   /** null **/
   legacyCommitmentCiphertextById: InContextSdkMethod<Query['legacyCommitmentCiphertextById'], QuerylegacyCommitmentCiphertextByIdArgs, MeshContext>,
-  /** null **/
-  legacyCommitmentCiphertextByUniqueInput: InContextSdkMethod<Query['legacyCommitmentCiphertextByUniqueInput'], QuerylegacyCommitmentCiphertextByUniqueInputArgs, MeshContext>,
   /** null **/
   legacyCommitmentCiphertextsConnection: InContextSdkMethod<Query['legacyCommitmentCiphertextsConnection'], QuerylegacyCommitmentCiphertextsConnectionArgs, MeshContext>,
   /** null **/
@@ -2343,15 +2841,11 @@ export type SquidStatus = {
   /** null **/
   commitmentCiphertextById: InContextSdkMethod<Query['commitmentCiphertextById'], QuerycommitmentCiphertextByIdArgs, MeshContext>,
   /** null **/
-  commitmentCiphertextByUniqueInput: InContextSdkMethod<Query['commitmentCiphertextByUniqueInput'], QuerycommitmentCiphertextByUniqueInputArgs, MeshContext>,
-  /** null **/
   commitmentCiphertextsConnection: InContextSdkMethod<Query['commitmentCiphertextsConnection'], QuerycommitmentCiphertextsConnectionArgs, MeshContext>,
   /** null **/
   legacyGeneratedCommitments: InContextSdkMethod<Query['legacyGeneratedCommitments'], QuerylegacyGeneratedCommitmentsArgs, MeshContext>,
   /** null **/
   legacyGeneratedCommitmentById: InContextSdkMethod<Query['legacyGeneratedCommitmentById'], QuerylegacyGeneratedCommitmentByIdArgs, MeshContext>,
-  /** null **/
-  legacyGeneratedCommitmentByUniqueInput: InContextSdkMethod<Query['legacyGeneratedCommitmentByUniqueInput'], QuerylegacyGeneratedCommitmentByUniqueInputArgs, MeshContext>,
   /** null **/
   legacyGeneratedCommitmentsConnection: InContextSdkMethod<Query['legacyGeneratedCommitmentsConnection'], QuerylegacyGeneratedCommitmentsConnectionArgs, MeshContext>,
   /** null **/
@@ -2363,15 +2857,11 @@ export type SquidStatus = {
   /** null **/
   legacyEncryptedCommitmentById: InContextSdkMethod<Query['legacyEncryptedCommitmentById'], QuerylegacyEncryptedCommitmentByIdArgs, MeshContext>,
   /** null **/
-  legacyEncryptedCommitmentByUniqueInput: InContextSdkMethod<Query['legacyEncryptedCommitmentByUniqueInput'], QuerylegacyEncryptedCommitmentByUniqueInputArgs, MeshContext>,
-  /** null **/
   legacyEncryptedCommitmentsConnection: InContextSdkMethod<Query['legacyEncryptedCommitmentsConnection'], QuerylegacyEncryptedCommitmentsConnectionArgs, MeshContext>,
   /** null **/
   shieldCommitments: InContextSdkMethod<Query['shieldCommitments'], QueryshieldCommitmentsArgs, MeshContext>,
   /** null **/
   shieldCommitmentById: InContextSdkMethod<Query['shieldCommitmentById'], QueryshieldCommitmentByIdArgs, MeshContext>,
-  /** null **/
-  shieldCommitmentByUniqueInput: InContextSdkMethod<Query['shieldCommitmentByUniqueInput'], QueryshieldCommitmentByUniqueInputArgs, MeshContext>,
   /** null **/
   shieldCommitmentsConnection: InContextSdkMethod<Query['shieldCommitmentsConnection'], QueryshieldCommitmentsConnectionArgs, MeshContext>,
   /** null **/
@@ -2379,15 +2869,11 @@ export type SquidStatus = {
   /** null **/
   transactCommitmentById: InContextSdkMethod<Query['transactCommitmentById'], QuerytransactCommitmentByIdArgs, MeshContext>,
   /** null **/
-  transactCommitmentByUniqueInput: InContextSdkMethod<Query['transactCommitmentByUniqueInput'], QuerytransactCommitmentByUniqueInputArgs, MeshContext>,
-  /** null **/
   transactCommitmentsConnection: InContextSdkMethod<Query['transactCommitmentsConnection'], QuerytransactCommitmentsConnectionArgs, MeshContext>,
   /** null **/
   unshields: InContextSdkMethod<Query['unshields'], QueryunshieldsArgs, MeshContext>,
   /** null **/
   unshieldById: InContextSdkMethod<Query['unshieldById'], QueryunshieldByIdArgs, MeshContext>,
-  /** null **/
-  unshieldByUniqueInput: InContextSdkMethod<Query['unshieldByUniqueInput'], QueryunshieldByUniqueInputArgs, MeshContext>,
   /** null **/
   unshieldsConnection: InContextSdkMethod<Query['unshieldsConnection'], QueryunshieldsConnectionArgs, MeshContext>,
   /** null **/
@@ -2395,15 +2881,11 @@ export type SquidStatus = {
   /** null **/
   nullifierById: InContextSdkMethod<Query['nullifierById'], QuerynullifierByIdArgs, MeshContext>,
   /** null **/
-  nullifierByUniqueInput: InContextSdkMethod<Query['nullifierByUniqueInput'], QuerynullifierByUniqueInputArgs, MeshContext>,
-  /** null **/
   nullifiersConnection: InContextSdkMethod<Query['nullifiersConnection'], QuerynullifiersConnectionArgs, MeshContext>,
   /** null **/
   transactions: InContextSdkMethod<Query['transactions'], QuerytransactionsArgs, MeshContext>,
   /** null **/
   transactionById: InContextSdkMethod<Query['transactionById'], QuerytransactionByIdArgs, MeshContext>,
-  /** null **/
-  transactionByUniqueInput: InContextSdkMethod<Query['transactionByUniqueInput'], QuerytransactionByUniqueInputArgs, MeshContext>,
   /** null **/
   transactionsConnection: InContextSdkMethod<Query['transactionsConnection'], QuerytransactionsConnectionArgs, MeshContext>,
   /** null **/
@@ -2411,17 +2893,25 @@ export type SquidStatus = {
   /** null **/
   verificationHashById: InContextSdkMethod<Query['verificationHashById'], QueryverificationHashByIdArgs, MeshContext>,
   /** null **/
-  verificationHashByUniqueInput: InContextSdkMethod<Query['verificationHashByUniqueInput'], QueryverificationHashByUniqueInputArgs, MeshContext>,
-  /** null **/
   verificationHashesConnection: InContextSdkMethod<Query['verificationHashesConnection'], QueryverificationHashesConnectionArgs, MeshContext>,
   /** null **/
   commitmentBatchEventNews: InContextSdkMethod<Query['commitmentBatchEventNews'], QuerycommitmentBatchEventNewsArgs, MeshContext>,
   /** null **/
   commitmentBatchEventNewById: InContextSdkMethod<Query['commitmentBatchEventNewById'], QuerycommitmentBatchEventNewByIdArgs, MeshContext>,
   /** null **/
-  commitmentBatchEventNewByUniqueInput: InContextSdkMethod<Query['commitmentBatchEventNewByUniqueInput'], QuerycommitmentBatchEventNewByUniqueInputArgs, MeshContext>,
-  /** null **/
   commitmentBatchEventNewsConnection: InContextSdkMethod<Query['commitmentBatchEventNewsConnection'], QuerycommitmentBatchEventNewsConnectionArgs, MeshContext>,
+  /** null **/
+  evmTransactions: InContextSdkMethod<Query['evmTransactions'], QueryevmTransactionsArgs, MeshContext>,
+  /** null **/
+  evmTransactionById: InContextSdkMethod<Query['evmTransactionById'], QueryevmTransactionByIdArgs, MeshContext>,
+  /** null **/
+  evmTransactionsConnection: InContextSdkMethod<Query['evmTransactionsConnection'], QueryevmTransactionsConnectionArgs, MeshContext>,
+  /** null **/
+  evmBlocks: InContextSdkMethod<Query['evmBlocks'], QueryevmBlocksArgs, MeshContext>,
+  /** null **/
+  evmBlockById: InContextSdkMethod<Query['evmBlockById'], QueryevmBlockByIdArgs, MeshContext>,
+  /** null **/
+  evmBlocksConnection: InContextSdkMethod<Query['evmBlocksConnection'], QueryevmBlocksConnectionArgs, MeshContext>,
   /** null **/
   squidStatus: InContextSdkMethod<Query['squidStatus'], {}, MeshContext>
   };

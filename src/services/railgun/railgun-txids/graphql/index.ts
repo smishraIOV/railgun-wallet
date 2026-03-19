@@ -42,6 +42,7 @@ import type { TxsSepoliaTypes } from './.graphclient/sources/txs-sepolia/types';
 import type { TxsBscTypes } from './.graphclient/sources/txs-bsc/types';
 import type { TxsMaticTypes } from './.graphclient/sources/txs-matic/types';
 import type { TxsArbitrumTypes } from './.graphclient/sources/txs-arbitrum/types';
+import type { TxsHardhatTypes } from './.graphclient/sources/txs-hardhat/types';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
@@ -3118,7 +3119,7 @@ export type Resolvers<ContextType = MeshContext> = ResolversObject<{
 }>;
 
 
-export type MeshContext = TxsEthereumTypes.Context & TxsSepoliaTypes.Context & TxsArbitrumTypes.Context & TxsBscTypes.Context & TxsMaticTypes.Context & BaseMeshContext;
+export type MeshContext = TxsEthereumTypes.Context & TxsSepoliaTypes.Context & TxsArbitrumTypes.Context & TxsBscTypes.Context & TxsMaticTypes.Context & TxsHardhatTypes.Context & BaseMeshContext;
 
 
 const baseDir = pathModule.join(typeof __dirname === 'string' ? __dirname : '/', '..');
@@ -3136,6 +3137,8 @@ const importFn: ImportFn = <T>(moduleId: string) => {
       return import("./.graphclient/sources/txs-bsc/introspectionSchema") as T;
     case '.graphclient/sources/txs-matic/introspectionSchema':
       return import("./.graphclient/sources/txs-matic/introspectionSchema") as T;
+    case '.graphclient/sources/txs-hardhat/introspectionSchema':
+      return import("./.graphclient/sources/txs-hardhat/introspectionSchema") as T;
     default:
       return Promise.reject(new Error(`Cannot find module '${relativeModuleId}'.`));
   }
@@ -3171,6 +3174,7 @@ const txsSepoliaTransforms = [];
 const txsArbitrumTransforms = [];
 const txsBscTransforms = [];
 const txsMaticTransforms = [];
+const txsHardhatTransforms = [];
 const additionalTypeDefs = [] as any[];
 const txsEthereumHandler = new GraphqlHandler({
               name: "txs-ethereum",
@@ -3222,6 +3226,16 @@ const txsMaticHandler = new GraphqlHandler({
               logger: logger.child("txs-matic"),
               importFn,
             });
+const txsHardhatHandler = new GraphqlHandler({
+              name: "txs-hardhat",
+              config: {"endpoint":"http://localhost:4350/graphql"},
+              baseDir,
+              cache,
+              pubsub,
+              store: sourcesStore.child("txs-hardhat"),
+              logger: logger.child("txs-hardhat"),
+              importFn,
+            });
 sources[0] = {
           name: 'txs-ethereum',
           handler: txsEthereumHandler,
@@ -3246,6 +3260,11 @@ sources[4] = {
           name: 'txs-matic',
           handler: txsMaticHandler,
           transforms: txsMaticTransforms
+        }
+sources[5] = {
+          name: 'txs-hardhat',
+          handler: txsHardhatHandler,
+          transforms: txsHardhatTransforms
         }
 const additionalResolvers = [] as any[]
 const merger = new(BareMerger as any)({
